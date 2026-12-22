@@ -1,0 +1,52 @@
+name: profile graphs
+
+on:
+  schedule:
+    - cron: "23 */12 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-graphs
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake-light.svg?color_snake=#D85D66&color_dots=#ebedf0,#f6d9c2,#e7b84d,#d85d66,#8f2f38
+            dist/snake-dark.svg?palette=github-dark&color_snake=#E7B84D&color_dots=#161b22,#4a1d22,#7e3239,#b04650,#d85d66
+
+      - name: terminal and project cards
+        run: python3 .github/scripts/cards.py
+        env:
+          OUT_DIR: dist
+
+      - name: activity graphs
+        run: python3 .github/scripts/stats.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+          OUT_DIR: dist
+
+      - name: publish to the output branch
+        run: |
+          cd dist
+          git init -q -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "regenerate profile graphs"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" output
