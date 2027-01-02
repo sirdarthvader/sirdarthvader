@@ -29,13 +29,13 @@ i write up what i learn at <a href="https://promax.dev">promax.dev</a>.
 <p align="center">
 <a href="https://github.com/sirdarthvader/fluffy"><img src="https://raw.githubusercontent.com/sirdarthvader/sirdarthvader/output/fluffy.svg" width="49%" alt="Fluffy" /></a>
 <a href="https://github.com/sirdarthvader/void-gladiator"><img src="https://raw.githubusercontent.com/sirdarthvader/sirdarthvader/output/void-gladiator.svg" width="49%" alt="Void Gladiator" /></a>
-<a href="https://github.com/sirdarthvader/anti-void"><img src="https://raw.githubusercontent.com/sirdarthvader/sirdarthvader/output/anti-void.svg" width="49%" alt="Anti-Void" /></a>
+<a href="https://github.com/sirdarthvader/hanging-queen"><img src="https://raw.githubusercontent.com/sirdarthvader/sirdarthvader/output/hanging-queen.svg" width="49%" alt="Hanging Queen: a chess trainer that replays your Chess.com and Lichess games and stops before each big mistake" /></a>
 <a href="https://github.com/sirdarthvader/dotfiles"><img src="https://raw.githubusercontent.com/sirdarthvader/sirdarthvader/output/dotfiles.svg" width="49%" alt="dotfiles" /></a>
 <a href="https://github.com/sirdarthvader/blog"><img src="https://raw.githubusercontent.com/sirdarthvader/sirdarthvader/output/blog.svg" width="49%" alt="promax.dev" /></a>
 <a href="https://github.com/sirdarthvader/advent-of-code"><img src="https://raw.githubusercontent.com/sirdarthvader/sirdarthvader/output/advent-of-code.svg" width="49%" alt="Advent of Code" /></a>
 </p>
 
-<sub>click a card for the code.</sub>
+<sub>click a card for the code. hanging queen is live at <a href="https://play.hangingqueen.workers.dev">play.hangingqueen.workers.dev</a>.</sub>
 
 ### everything else
 

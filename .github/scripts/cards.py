@@ -28,9 +28,9 @@ CARDS = [
     ('void-gladiator.svg', 'terminal game', 'grid', 'Void Gladiator',
      'Top-down ASCII arena shooter that runs in your terminal, on a deterministic fixed-tick simulation loop.',
      ['nx', 'ansi', 'vitest'], 'play in tty'),
-    ('anti-void.svg', 'voice-first app', 'wave', 'Anti-Void',
-     'A voice-first thought inbox: speak an idea, find it later. React web client, Fastify API, shared contracts.',
-     ['react', 'fastify', 'nx'], 'wip'),
+    ('hanging-queen.svg', 'chess trainer', 'queen', 'Hanging Queen',
+     'Replays your Chess.com and Lichess games, stops before each big mistake, and lets you play out the better move.',
+     ['react', 'stockfish', 'wasm'], 'live ↗'),
     ('dotfiles.svg', 'dev environment', 'panes', 'dotfiles',
      'Terminal-first macOS setup: Ghostty, tmux, Neovim and Claude Code, with one tmux session per project and git worktrees per task.',
      ['tmux', 'neovim', 'claude code'], 'make doctor'),
@@ -53,9 +53,10 @@ def motif(kind):
     if kind == 'grid':  # ascii arena
         rows = ['#########', '#  @   x#', '#   x   #', '#########']
         return ''.join(f'<text x="318" y="{148 + i * 15}" xml:space="preserve" font-family="{MONO}" font-size="13" fill="{RED}" opacity=".32">{esc(r)}</text>' for i, r in enumerate(rows))
-    if kind == 'wave':  # voice bars
-        hs = [8, 18, 30, 44, 26, 38, 16, 28, 12, 6]
-        return ''.join(f'<rect x="{322 + i * 8}" y="{192 - h}" width="4" height="{h}" rx="2" fill="{RED if i % 2 else OCHRE}" opacity=".3"/>' for i, h in enumerate(hs))
+    if kind == 'queen':  # a queen on a corner of the board
+        squares = ''.join(f'<rect x="{326 + c * 18}" y="{140 + r * 18}" width="18" height="18" fill="{RED}" opacity=".16"/>' for r in range(3) for c in range(4) if (r + c) % 2)
+        return squares + (f'<g fill="{OCHRE}" opacity=".5"><path d="M346 158 L352 176 L372 176 L378 158 L369 167 L362 153 L355 167Z"/><rect x="351" y="179" width="22" height="4" rx="1.5"/>'
+                          '<circle cx="346" cy="156" r="2.5"/><circle cx="362" cy="151" r="2.5"/><circle cx="378" cy="156" r="2.5"/></g>')
     if kind == 'panes':  # tmux panes
         return (f'<rect x="318" y="136" width="80" height="58" rx="5" fill="none" stroke="{RED}" stroke-opacity=".35" stroke-width="2"/>'
                 f'<line x1="358" y1="136" x2="358" y2="194" stroke="{RED}" stroke-opacity=".35" stroke-width="2"/>'
@@ -107,7 +108,7 @@ TERMINAL = [
     ('', 'frontend platforms: monorepos, build tooling, the framework layer'),
     ('', 'learning by rebuilding: a react framework, a terminal game, my dev setup'),
     ('$', 'ls ~/now'),
-    ('', 'fluffy/   void-gladiator/   anti-void/   promax.dev/'),
+    ('', 'fluffy/   void-gladiator/   hanging-queen/   promax.dev/'),
     ('$', 'cat contact.txt'),
     ('', 'happy to talk about interesting problems  →  linkedin.com/in/ashish-nandan-singh'),
 ]
